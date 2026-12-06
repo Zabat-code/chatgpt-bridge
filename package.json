@@ -1,0 +1,42 @@
+{
+  "name": "chatgpt-bridge",
+  "version": "1.0.0",
+  "description": "Local OpenAI-compatible HTTP API that drives the real ChatGPT web UI in a visible Electron window. Includes DALL-E image generation endpoint. No API key. No credit top-ups. Just your ChatGPT account and an Electron window.",
+  "main": "dist/Main/App/Main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.main.json && tsc -p tsconfig.preload.json",
+    "test": "npm run build && node tests/xhr-patch.test.js",
+    "start": "npm run build && electron .",
+    "dev": "npm run build && electron . --dev",
+    "certs": "node dist/Scripts/GenCerts.js"
+  },
+  "keywords": [
+    "chatgpt",
+    "bridge",
+    "openai",
+    "electron",
+    "api",
+    "dall-e",
+    "image-generation",
+    "local-llm"
+  ],
+  "author": "Zabat-code",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zabat-code/chatgpt-bridge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Zabat-code/chatgpt-bridge/issues"
+  },
+  "homepage": "https://github.com/Zabat-code/chatgpt-bridge#readme",
+  "dependencies": {
+    "electron": "^43.2.0",
+    "express": "^4.21.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.14.0",
+    "typescript": "^5.5.0"
+  }
+}

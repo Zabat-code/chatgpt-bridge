@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.crt
+*.key
+KUSINI.md
+.env
+.DS_Store
+logs/
+*.log
