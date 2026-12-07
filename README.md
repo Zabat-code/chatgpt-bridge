@@ -218,6 +218,32 @@ src/
     GenCerts.ts           RSA certificate generator (optional)
 ```
 
+## Crédito e inspiración
+
+Este bridge sigue el patrón del proyecto [deepseek-bridge](https://github.com/kusoidev/deepseek-bridge) de kusoidev: una app Electron que expone una API Express compatible con OpenAI, usa preload con `nodeIntegration: true` y `contextIsolation: false`, y hace monkey-patch de `XMLHttpRequest` para leer respuestas en streaming desde la web UI.
+
+Gracias al autor original por publicar la arquitectura que hizo posible este bridge.
+
+---
+
+## ¿Qué pasa si Claude o ChatGPT actualizan su web?
+
+Este bridge es **frágil ante actualizaciones de la interfaz web**. Depende de selectores de DOM concretos (por ejemplo, `textarea[data-testid="prompt-textarea"]` para escribir, botones de envío, y la estructura de las respuestas SSE/XHR que intercala la página). Si Anthropic o OpenAI cambian sus clases CSS, IDs, la forma de empaquetar el streaming o cualquier parte del flujo de red, el preload y el `XhrPatch` dejarán de funcionar y habrá que actualizar los selectores y el parser manualmente. No hay adaptación automática: cada cambio en la web de Claude o ChatGPT puede romper el bridge hasta que alguien revise y parche el código.
+
+---
+
+## Problemas conocidos con Cloudflare
+
+La automatización de claude.ai y chatgpt.com se topa frecuentemente con Cloudflare. Se han observado timeouts (60s), respuestas HTML en lugar de JSON, y bloqueos de requests automatizados incluso con perfil real de Brave y ventana visible (head). Actualmente se requiere **login manual** dentro de la ventana Electron; el puente abre la sesión pero no puede eludir la verificación de Cloudflare por sí solo. Si Cloudflare cambia sus reglas de bot-detection, el bridge puede dejar de responder hasta que se encuentre una nueva forma de sortearlo.
+
+---
+
+## Visibilidad
+
+Estos repositorios son **públicos**. Cualquiera puede clonarlos, forkearlos y usarlos. No contienen credenciales, tokens, cookies ni información personal.
+
+---
+
 ## Requirements
 
 - Node.js 20+
