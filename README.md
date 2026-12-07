@@ -1,18 +1,18 @@
 # chatgpt-bridge
 
-Una API HTTP local compatible con OpenAI que controla la interfaz web real de ChatGPT en una ventana Electron visible, incluida la generación de imágenes DALL-E. Sin API key. Sin recargas de crédito. Solo tu cuenta de ChatGPT y una ventana Electron.
+A local OpenAI-compatible HTTP API that drives the real ChatGPT web UI in a visible Electron window, including DALL-E image generation. No API key. No credit top-ups. Just your ChatGPT account and an Electron window.
 
-Expone `127.0.0.1:11437/v1` para que cualquier cliente compatible con OpenAI (OpenCode, Claude Code, cualquier herramienta que hable `/v1/chat/completions` o `/v1/images/generations`) pueda usar ChatGPT gratis.
+Exposes `127.0.0.1:11437/v1` so any OpenAI-compatible client (OpenCode, Claude Code, any tool that speaks `/v1/chat/completions` or `/v1/images/generations`) can use ChatGPT for free.
 
-## Por qué existe
+## Why this exists
 
-La API de ChatGPT cuesta dinero. La interfaz web es gratuita. Este bridge escribe tus prompts en la página real de chatgpt.com, hace clic en enviar, lee la respuesta en streaming de las propias llamadas XHR de la página y la devuelve en formato SSE estándar de OpenAI. Desde la perspectiva de tu agente de codificación, parece exactamente un endpoint de OpenAI.
+ChatGPT's API costs money. The web UI is free. This bridge types your prompts into the actual chatgpt.com page, clicks submit, reads the streaming response from the page's own XHR calls, and shapes it back into standard OpenAI SSE format. From your coding agent's perspective, it looks exactly like an OpenAI endpoint.
 
-Las llamadas a herramientas vuelven al mismo hilo de conversación para que el modelo vea su propia salida, como haría un usuario real.
+Tool calls loop back through the same conversation thread so the model sees its own output, just like a real user session.
 
-## Generación de imágenes DALL-E
+## DALL-E image generation
 
-El bridge expone `POST /v1/images/generations` que escribe tu prompt en ChatGPT, detecta la generación de imágenes DALL-E y devuelve la URL de la imagen en formato estándar de OpenAI:
+The bridge exposes `POST /v1/images/generations` which types your prompt into ChatGPT, detects DALL-E image generation, and returns the image URL in standard OpenAI format:
 
 ```json
 {
@@ -21,36 +21,36 @@ El bridge expone `POST /v1/images/generations` que escribe tu prompt en ChatGPT,
 }
 ```
 
-Parámetros aceptados: `prompt`, `size` (por defecto `1024x1024`), `quality`, `n`.
+Accepted parameters: `prompt`, `size` (default `1024x1024`), `quality`, `n`.
 
-## Descargo de responsabilidad
+## Disclaimer
 
-Este proyecto no está afiliado, respaldado ni patrocinado por OpenAI ni ninguna de sus filiales. Los nombres "ChatGPT" y "DALL-E" se usan únicamente para describir los servicios con los que interopera esta herramienta.
+This project is not affiliated with, endorsed by, or sponsored by OpenAI or any of its affiliates. The names "ChatGPT" and "DALL-E" are used solely to describe the services this tool interoperates with.
 
-Este software no:
+This software does not:
 
-- Distribuye, reempaqueta o redistribuye propiedad intelectual de OpenAI
-- Saltea ningún mecanismo de autenticación, pago o control de acceso
-- Modifica, hace ingeniería inversa ni manipula los servicios backend de OpenAI
-- Escanea, rastrea o extrae datos de ChatGPT más allá de lo que un usuario al escribir manualmente en la web recibiría
+- Distribute, repackage, or redistribute any OpenAI intellectual property
+- Bypass any authentication, paywall, or access control mechanism
+- Modify, reverse-engineer, or tamper with OpenAI's backend services
+- Scrape, crawl, or extract data from ChatGPT beyond what a user manually typing into the website would receive
 
-Es una herramienta de automatización de navegador. Abre una ventana de navegador real en chatgpt.com y escribe los prompts en tu nombre, exactamente como harías manualmente. Debes usar tu propia cuenta de ChatGPT y cumplir con los Términos de Servicio de OpenAI. Eres responsable de cómo usas esta herramienta.
+It is a browser automation tool. It opens a real browser window to chatgpt.com and types prompts on your behalf, exactly as you would manually. You must use your own ChatGPT account and comply with OpenAI's Terms of Service. You are responsible for how you use this tool.
 
-EL SOFTWARE SE PROPORCIONA "TAL CUAL", SIN GARANTÍA DE NINGÚN TIPO.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
 
-Este proyecto depende de la interfaz web de chatgpt.com, que OpenAI puede cambiar, restringir o descontinuar en cualquier momento sin previo aviso. No hay garantía de que este bridge siga funcionando. Los límites de tasa, la detección de bots u otras restricciones podrían introducirse en cualquier momento. Es una herramienta de mejor esfuerzo mantenida por la comunidad: úsalo mientras funcione, pero no construyas infraestructura crítica sobre él.
+This project depends on the chatgpt.com web interface, which OpenAI may change, restrict, or discontinue at any time without notice. There is no guarantee this bridge will continue to work. Rate limits, bot detection, or other restrictions could be introduced at any point. This is a best-effort tool maintained by the community — use it while it works, but don't build critical infrastructure on it.
 
-## Lo que obtienes
+## What you get
 
-- Acceso gratuito a ChatGPT a través de la interfaz web (no se requiere API key)
-- Soporte completo de streaming con fragmentos delta SSE adecuados
-- Generación de imágenes DALL-E vía `POST /v1/images/generations`
-- Bucle de llamadas a herramientas: los resultados se devuelven al mismo hilo de conversación
-- Filtrado de herramientas a nivel de solicitud mediante el array `tools` de OpenAI
-- Ícono de bandeja del sistema, se oculta en segundo plano, reutiliza la sesión de inicio de sesión
-- Endpoint de monitoreo de cuota: `GET /v1/quota`
+- Free ChatGPT access through the web UI (no API key required)
+- Full streaming support with proper SSE delta chunks
+- DALL-E image generation via `POST /v1/images/generations`
+- Tool-call loop: results fed back into the same conversation thread
+- Request-level tool filtering via the OpenAI `tools` array
+- System tray icon, hides to background, reuses login session
+- Quota monitoring endpoint: `GET /v1/quota`
 
-## Inicio rápido
+## Quick start
 
 ```bash
 git clone https://github.com/Zabat-code/chatgpt-bridge.git
@@ -60,22 +60,22 @@ npm run build
 npm start
 ```
 
-Se abre una ventana de ChatGPT. Inicia sesión una vez, manténla visible. El bridge se ejecuta en segundo plano. Prueba `http://127.0.0.1:11437/health` para confirmar que está listo.
+A ChatGPT window opens. Log in once, keep it visible. The bridge runs in the background. Hit `http://127.0.0.1:11437/health` to confirm it's ready.
 
-## Probado con
+## Tested with
 
-**[OpenCode](https://github.com/anthropics/opencode)** y otros clientes compatibles con OpenAI. Si pruebas uno y funciona (o no), abre un issue.
+**[OpenCode](https://github.com/anthropics/opencode)** and other OpenAI-compatible clients. If you test one and it does (or doesn't), open an issue.
 
-## Configuración para OpenCode
+## Setup for OpenCode
 
-Agrega a `~/.config/opencode/opencode.jsonc`:
+Add to `~/.config/opencode/opencode.jsonc`:
 
 ```jsonc
 {
   "provider": {
     "chatgpt": {
       "npm": "@ai-sdk/openai-compatible",
-      "name": "ChatGPT (puente local)",
+      "name": "ChatGPT (local bridge)",
       "options": { "baseURL": "http://127.0.0.1:11437/v1" },
       "models": {
         "gpt-4o": {
@@ -89,146 +89,154 @@ Agrega a `~/.config/opencode/opencode.jsonc`:
 }
 ```
 
-No se necesita API key. OpenCode envía una de todas formas; el bridge la ignora.
+No API key needed. OpenCode sends one anyway; the bridge ignores it.
 
-## Cómo funciona
+## How it works
 
 ```
-POST /v1/chat/completions  -->  Cola Express (serial, una a la vez)
-                                         |
-                                  Ventana Electron BrowserWindow
-                                  (chatgpt.com, visible, maximizada)
-                                         |
-                                  Preload escribe el prompt, presiona Enter
-                                  Parchea XMLHttpRequest para interceptar
-                                  la respuesta SSE en streaming de ChatGPT
-                                         |
-                                  Extrae texto de los fragmentos streaming
-                                  Envía los fragmentos de vuelta vía IPC
-                                         |
-                                  El proceso principal da forma a OpenAI
-                                  formato SSE (delta.content,
-                                  finish_reason: stop | tool_calls | error)
-Tú  <--  SSE stream  <--  finish_reason: stop | tool_calls | error
+POST /v1/chat/completions  -->  Express queue (serial, one at a time)
+                                          |
+                                   Electron BrowserWindow
+                                   (chatgpt.com, visible, maximized)
+                                          |
+                                   Preload types prompt, clicks Enter
+                                   Patches XMLHttpRequest to intercept
+                                   ChatGPT's streaming SSE response
+                                          |
+                                   Extracts text from streaming chunks
+                                   Sends chunks back via IPC
+                                          |
+                                   Main process shapes into OpenAI
+                                   SSE format (delta.content,
+                                   finish_reason: stop | tool_calls | error)
+You  <--  SSE stream  <--  finish_reason: stop | tool_calls | error
 
-POST /v1/images/generations  -->  Mismo flujo, detecta la URL de imagen DALL-E
-                                         en la respuesta de la página, devuelve
-                                         respuesta estándar de OpenAI para imágenes
+POST /v1/images/generations  -->  Same flow, detects DALL-E image URL
+                                         in the page response, returns
+                                         standard OpenAI image response
 ```
 
-## Características
+## Features
 
-### Generación de imágenes DALL-E
+### DALL-E image generation
 
-Envía un prompt a `POST /v1/images/generations` y recibe una respuesta estándar de OpenAI para imágenes con la URL de la imagen generada.
+Send a prompt to `POST /v1/images/generations` and receive a standard OpenAI image response with the generated image URL.
 
-### Llamadas a herramientas
+### Tool calls
 
-El modelo puede invocar herramientas a través de etiquetas estilo XML. Los resultados de las herramientas se devuelven al mismo hilo de conversación con retrasos aleatorios para que los turnos de seguimiento se vean naturales.
+The model can invoke tools through XML-style tags. Tool results are fed back into the same conversation thread with randomized delays so follow-up turns look natural.
 
-### Lista de permitidos de herramientas
+### Tool allowlist
 
-Solo los nombres de herramientas reconocidos se analizan. Las etiquetas HTML y los corchetes angulares de markdown se dejan intactos en el texto. Se admite el filtrado de herramientas a nivel de solicitud mediante el array `tools` de OpenAI.
+Only recognized tool names are parsed. HTML tags and markdown angle brackets are left in the prose untouched. Request-level tool filtering via the OpenAI `tools` array is supported.
 
-### Monitoreo de cuota
+### Quota monitoring
 
-- `GET /health` — estado (`ready`/`loading`) + longitud de la cola
-- `GET /v1/quota` — estado del servicio, cola, ciclo de reseteo (5 horas) y horas restantes estimadas
+- `GET /health` — status (`ready`/`loading`) + queue length
+- `GET /v1/quota` — service status, queue, reset cycle (5 hours), and estimated remaining hours
 
 ## Endpoints
 
-| Método | Ruta | Descripción |
+| Method | Path | Description |
 |--------|------|-------------|
-| GET | `/health` | Estado + longitud de la cola |
-| GET | `/v1/quota` | Estado de cuota + tiempo estimado restante |
-| GET | `/v1/models` | Retorna el modelo `gpt-4o` |
-| POST | `/v1/chat/completions` | Completados de chat (streaming y no streaming) |
-| POST | `/v1/images/generations` | Generación de imágenes DALL-E |
+| GET | `/health` | Status + queue length |
+| GET | `/v1/quota` | Quota status + estimated remaining time |
+| GET | `/v1/models` | Returns `gpt-4o` model |
+| POST | `/v1/chat/completions` | Chat completions (streaming + non-streaming) |
+| POST | `/v1/images/generations` | DALL-E image generation |
 
-## Construcción
+## Building
 
 ```bash
 npm run build
 ```
 
-Dos compilaciones de TypeScript:
+Two TypeScript compilations:
 
-- **Main** (`tsconfig.main.json`) — Node.js, sin DOM. App, ChatGPT, Servidor, Compartido, Scripts.
-- **Preload** (`tsconfig.preload.json`) — Renderizador con DOM. Preload, Compartido.
+- **Main** (`tsconfig.main.json`) — Node.js, no DOM. App, ChatGPT, Server, Shared, Scripts.
+- **Preload** (`tsconfig.preload.json`) — Renderer with DOM. Preload, Shared.
 
-La salida queda en `dist/` (ignorada por git). Punto de entrada: `dist/Main/App/Main.js`.
+Output lands in `dist/` (gitignored). Entry point: `dist/Main/App/Main.js`.
 
-## Distribución de fuentes
+## Source layout
 
 ```
 src/
   Main/
-    App/                Ciclo de vida + estado compartido
-      Main.ts             Punto de entrada
-      State.ts            Todo el estado mutable en un objeto
-      Constants.ts        Puerto, URLs, lista de permitidos de herramientas
-      TrayManager.ts      Ícono de bandeja y menú del sistema
-    ChatGPT/            Interacción con el modelo
-      ChatGPTWindow.ts    BrowserWindow + manejadores IPC
-      PromptBuilder.ts    Mensajes de OpenAI a string de prompt
-      StreamHandler.ts    Escritura SSE, vaciado, finalización, manejadores de imagen
-      ToolParser.ts       Análisis de etiquetas XML y tool_call
-    Server/             Enfrentamiento HTTP
-      ApiServer.ts        Rutas de Express (incl. /v1/images/generations)
-      RequestQueue.ts     Cola serializada con retrasos, sondeo de imagen
-  Preload/             Preload del renderizador (nodeIntegration: true)
-    PreloadEntry.ts       Punto de entrada
-    ChatGPTUi.ts          Escritura en textarea, presionar Enter, sondeo de URL de imagen
-    XhrPatch.ts           Parche de mono de XMLHttpRequest
-  Shared/              Compartido entre principal y preload
-    Types.ts              Todas las interfaces
-  Scripts/             Utilidades independientes
-    GenCerts.ts           Generador de certificados RSA (opcional)
+    App/                Lifecycle + shared state
+      Main.ts             Entry point
+      State.ts            All mutable state in one object
+      Constants.ts        Port, URLs, tool allowlist
+      TrayManager.ts      System tray icon and menu
+    ChatGPT/            Model interaction
+      ChatGPTWindow.ts    BrowserWindow + IPC handlers
+      PromptBuilder.ts   OpenAI messages to prompt string
+      StreamHandler.ts   SSE writing, flush, finish, image handlers
+      ToolParser.ts      XML + tool_call tag parsing
+    Server/             HTTP-facing
+      ApiServer.ts        Express routes (incl. /v1/images/generations)
+      RequestQueue.ts     Serialized queue with delays, image polling
+  Preload/             Renderer preload (nodeIntegration: true)
+    PreloadEntry.ts       Entry point
+    ChatGPTUi.ts          Textarea typing, Enter submit, image URL polling
+    XhrPatch.ts           XMLHttpRequest monkey-patch
+  Shared/              Shared between main and preload
+    Types.ts              All interfaces
+  Scripts/             Standalone utilities
+    GenCerts.ts           RSA certificate generator (optional)
 ```
 
-## Crédito e inspiración
+---
 
-Este bridge sigue el patrón del proyecto [deepseek-bridge](https://github.com/kusoidev/deepseek-bridge) de kusoidev: una app Electron que expone una API Express compatible con OpenAI, usa preload con `nodeIntegration: true` y `contextIsolation: false`, y hace monkey-patch de `XMLHttpRequest` para leer respuestas en streaming desde la interfaz web.
+## Report — Inspiration / Inspiración
 
-Gracias al autor original por publicar la arquitectura que hizo posible este bridge.
+**English:** This bridge follows the pattern of [deepseek-bridge](https://github.com/kusoidev/deepseek-bridge) by kusoidev: an Electron app that exposes an Express API compatible with OpenAI, uses preload with `nodeIntegration: true` and `contextIsolation: false`, and monkey-patches `XMLHttpRequest` to read streaming responses from the web UI. Thanks to the original author for publishing the architecture that made this bridge possible.
+
+**Español:** Este bridge sigue el patrón del proyecto [deepseek-bridge](https://github.com/kusoidev/deepseek-bridge) de kusoidev: una app Electron que expone una API Express compatible con OpenAI, usa preload con `nodeIntegration: true` y `contextIsolation: false`, y hace monkey-patch de `XMLHttpRequest` para leer respuestas en streaming desde la interfaz web. Gracias al autor original por publicar la arquitectura que hizo posible este bridge.
 
 ---
 
-## ¿Qué pasa si Claude o ChatGPT actualizan su web?
+## Report — What breaks on updates / Qué se rompe al actualizar
 
-Este bridge es **frágil ante actualizaciones de la interfaz web**. Depende de selectores de DOM concretos (por ejemplo, `textarea[data-testid="prompt-textarea"]` para escribir, botones de envío, y la estructura de las respuestas SSE/XHR que intercala la página). Si Anthropic o OpenAI cambian sus clases CSS, IDs, la forma de empaquetar el streaming o cualquier parte del flujo de red, el preload y el `XhrPatch` dejarán de funcionar y habrá que actualizar los selectores y el parser manualmente. No hay adaptación automática: cada cambio en la web de Claude o ChatGPT puede romper el bridge hasta que alguien revise y parchee el código.
+**English:** This bridge is **fragile against web UI updates**. It depends on concrete DOM selectors (for example, `textarea[data-testid="prompt-textarea"]` for typing, submit buttons, and the SSE/XHR response structure that interleaves the page). If Anthropic or OpenAI change their CSS classes, IDs, how they package streaming, or any part of the network flow, the preload and `XhrPatch` will stop working and selectors/parser must be updated manually. There is no automatic adaptation: every change to Claude's or ChatGPT's web UI can break the bridge until someone reviews and patches the code.
 
----
-
-## Problemas conocidos con Cloudflare
-
-La automatización de claude.ai y chatgpt.com se topa frecuentemente con Cloudflare. Se han observado timeouts (60s), respuestas HTML en lugar de JSON, y bloqueos de requests automatizados incluso con perfil real de Brave y ventana visible (head). Actualmente se requiere **inicio de sesión manual** dentro de la ventana Electron; el puente abre la sesión pero no puede eludir la verificación de Cloudflare por sí solo. Si Cloudflare cambia sus reglas de detección de bots, el bridge puede dejar de responder hasta que se encuentre una nueva forma de sortearlo.
+**Español:** Este bridge es **frágil ante actualizaciones de la interfaz web**. Depende de selectores de DOM concretos (por ejemplo, `textarea[data-testid="prompt-textarea"]` para escribir, botones de envío y la estructura de las respuestas SSE/XHR que intercala la página). Si Anthropic o OpenAI cambian sus clases CSS, IDs, la forma de empaquetar el streaming o cualquier parte del flujo de red, el preload y el `XhrPatch` dejarán de funcionar y habrá que actualizar los selectores y el parser manualmente. No hay adaptación automática: cada cambio en la web de Claude o ChatGPT puede romper el bridge hasta que alguien revise y parchee el código.
 
 ---
 
-## Visibilidad
+## Report — Cloudflare issues / Problemas conocidos con Cloudflare
 
-Estos repositorios son **públicos**. Cualquiera puede clonarlos, hacerles fork y usarlos. No contienen credenciales, tokens, cookies ni información personal.
+**English:** Automation of claude.ai and chatgpt.com frequently hits Cloudflare. We have observed 60s timeouts, HTML responses instead of JSON, and blocks on automated requests even with a real Brave profile and visible (headed) window. Currently **manual login** inside the Electron window is required; the bridge opens the session but cannot bypass Cloudflare verification on its own. If Cloudflare changes its bot-detection rules, the bridge may stop responding until a new way around it is found.
+
+**Español:** La automatización de claude.ai y chatgpt.com se topa frecuentemente con Cloudflare. Se han observado timeouts (60s), respuestas HTML en lugar de JSON y bloqueos de requests automatizados incluso con perfil real de Brave y ventana visible (head). Actualmente se requiere **inicio de sesión manual** dentro de la ventana Electron; el puente abre la sesión pero no puede eludir la verificación de Cloudflare por sí solo. Si Cloudflare cambia sus reglas de detección de bots, el bridge puede dejar de responder hasta que se encuentre una nueva forma de sortearlo.
 
 ---
 
-## Requisitos
+## Visibility / Visibilidad
+
+**English:** These repositories are **public**. Anyone can clone, fork, and use them. They contain no credentials, tokens, cookies, or personal information.
+
+**Español:** Estos repositorios son **públicos**. Cualquiera puede clonarlos, hacerles fork y usarlos. No contienen credenciales, tokens, cookies ni información personal.
+
+---
+
+## Requirements
 
 - Node.js 20+
 - npm
-- Una cuenta de ChatGPT
+- A ChatGPT account
 
-## Limitaciones
+## Limitations
 
-- Un solo hilo de conversación: cambiar de proyectos sin iniciar un nuevo chat en el lado de ChatGPT filtra contexto entre ellos
-- Los prompts se escriben en un elemento contenteditable real carácter por carácter; los prompts muy largos tardan un momento en enviarse
-- Una solicitud a la vez: la cola es estrictamente serial
-- Solo probado en Linux. Electron es multiplataforma pero macOS y Windows no están verificados
-- Requiere inicio de sesión manual dentro de la ventana Electron (chatgpt.com)
-- La generación de imágenes DALL-E depende del comportamiento de la interfaz web de ChatGPT
+- Single conversation thread — switching projects without starting a new chat on the ChatGPT side leaks context between them
+- Prompts are typed into a real contenteditable element character by character; very long prompts take a moment to submit
+- One request at a time — the queue is strictly serial
+- Only tested on Linux. Electron is cross-platform but macOS and Windows are not verified
+- Requires manual login inside the Electron window (chatgpt.com)
+- DALL-E image generation depends on ChatGPT's web UI behavior
 
-## Licencia
+## License
 
-MIT — ve [LICENSE](./LICENSE) para el texto completo.
+MIT — see [LICENSE](./LICENSE) for full text.
 
-Este proyecto es una herramienta de automatización de navegador. No es una obra derivada de OpenAI. No contiene, agrupa ni redistribuye ningún código, activos o materiales propietarios de OpenAI. La ventana del navegador que controla se conecta al sitio web públicamente accesible de chatgpt.com usando tus propias credenciales, exactamente como lo haría un humano.
+This project is a browser automation tool. It is not a derivative work of OpenAI. It does not contain, bundle, or redistribute any OpenAI code, assets, or proprietary materials. The browser window it controls connects to the publicly accessible chatgpt.com website using the user's own credentials, exactly as a human would.
